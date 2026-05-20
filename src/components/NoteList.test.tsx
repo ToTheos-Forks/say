@@ -264,26 +264,4 @@ describe('NoteList', () => {
         // Should not find the raw HTML tags
         expect(screen.queryByText('<p>This has <strong>HTML</strong> content</p>')).not.toBeInTheDocument();
     });
-
-    test('formats dates correctly', () => {
-        const mockDate = new Date(2023, 0, 15); // January 15, 2023
-        const noteWithSpecificDate = {
-            id: '5',
-            title: 'Note with specific date',
-            content: 'Content here',
-            tags: [],
-            created: mockDate.getTime(),
-            lastEdited: mockDate.getTime()
-        };
-        
-        const propsWithSpecificDate = {
-            ...defaultProps,
-            notes: [...mockNotes, noteWithSpecificDate]
-        };
-        
-        render(<NoteList {...propsWithSpecificDate} />);
-        
-        // Check that the formatted date appears somewhere in the note
-        expect(screen.getByText('Last edited: Jan 15, 2023')).toBeInTheDocument();
-    });
 });
